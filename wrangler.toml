@@ -1,0 +1,28 @@
+name = "xenyx"
+main = "worker/index.ts"
+compatibility_date = "2026-01-01"
+
+# Assets statiques React/Vite compilés dans ./dist
+# not_found_handling = "single-page-application" permet d'ouvrir / et /admin directement
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/uploads/*"]
+
+# Variables publiques non secrètes (les secrets vont dans `npx wrangler secret put`)
+[vars]
+SUPER_ADMIN_EMAIL = "wyxlxstore@gmail.com"
+
+# Base de données persistante Cloudflare D1 (sans Supabase)
+# Remplacez database_id par l'ID affiché après `npx wrangler d1 create xenyx-db`
+[[d1_databases]]
+binding = "DB"
+database_name = "xenyx-db"
+database_id = "REMPLACEZ_PAR_VOTRE_DATABASE_ID"
+
+# Stockage d'images et fichiers Digital Store (Cloudflare R2)
+# Créez le bucket avec `npx wrangler r2 bucket create xenyx-media`
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "xenyx-media"

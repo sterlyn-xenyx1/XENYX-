@@ -1,0 +1,6 @@
+{
+  "name": "XENYX INFINYX PRIME",
+  "description": "Plateforme e-commerce internationale futuriste et luxueuse — Vêtements, chaussures, accessoires, Digital Store, programme VIP et communauté. Beyond Luxury. Beyond Infinity.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
