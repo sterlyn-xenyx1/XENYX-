@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Globe, Menu, ShoppingBag, X } from 'lucide-react';
+import { Gift, Globe, Menu, ShoppingBag, X } from 'lucide-react';
 import { SUPPORTED_LANGUAGES, getTranslations } from '../data/i18n';
 import { useStore } from '../hooks/useStore';
 import type { CurrencyCode, PublicPageId } from '../types';
@@ -90,8 +90,22 @@ export function Header() {
           })}
         </nav>
 
-        {/* Right utility actions: Globe (Language + Currency) & Cart */}
+        {/* Right utility actions: Mobile Gift shortcut, Globe (Language + Currency) & Cart */}
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => handleNav('gifts')}
+            aria-label={t.nav.gifts}
+            title={t.nav.gifts}
+            className={`xl:hidden inline-flex items-center justify-center p-2 border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              activePage === 'gifts'
+                ? 'border-[#FFD700] bg-[#FFD700]/15 text-[#FFD700]'
+                : 'border-white/15 text-[#FFD700] hover:border-[#FFD700]/70'
+            }`}
+          >
+            <Gift className="w-4 h-4" />
+          </button>
+
           <div className="relative" ref={globeRef}>
             <button
               type="button"
